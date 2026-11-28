@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neva’nın Çiçek Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<section id="home">
+ <div class="fl f1" id="a"></div><div class="fl f2" id="b"></div><div class="fl f3" id="c"></div>
+ <h1>Neva’nın Çiçek Dünyası</h1>
+ <button id="go">Keşfet →</button>
+ <p>İyi ki doğdun Neva 🎂</p>
+</section>
+<section id="gal">
+ <div class="top"><h2>Çiçekler</h2><a onclick="location.hash=''">← Ana sayfa</a></div>
+ <div class="grid" id="grid"></div>
+</section>
+<div id="ov"><button onclick="closeOv()" aria-label="Kapat">✕</button><h3 id="ovt"></h3><canvas id="ovc"></canvas><iframe id="ovf" title="çiçek"></iframe></div>
+<script src="script.js"></script></body></html>
