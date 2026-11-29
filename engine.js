@@ -60,7 +60,7 @@ function updateHearts(hearts,dt){const ch=()=>HEART_COLORS[Math.floor(Math.rando
 
 function render(scene,t,cols,rows,hearts){const[pts,flowers,,sparkles]=scene;
  const chars=Array.from({length:rows},()=>Array(cols).fill(" ")),colors=Array.from({length:rows},()=>Array(cols).fill(0)),zbuf=Array.from({length:rows},()=>Array(cols).fill(-1e9));
- const viewRows=rows-2,scale=Math.max(1,Math.min((viewRows-2)/1.45,(cols-2)/2.7)),sxS=scale*2,cx=cols/2,cy=1+0.78*scale;
+ const viewRows=rows-2,scale=Math.max(1,Math.min((viewRows-2)/1.45,(cols-2)/2.7)),sxS=scale*2,cx=cols/2,cy=1+Math.max(0,(viewRows-2-1.45*scale)/2)+0.78*scale;
  const ang=t*SPIN_SPEED,ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(TILT),st=Math.sin(TILT),T=Math.trunc;
  const projectF=(x,y,z)=>{const xr=x*ca-z*sa,zr=x*sa+z*ca,yp=y-PIVOT_Y,yt=yp*ct-zr*st,zt=yp*st+zr*ct,f=CAM_DIST/(CAM_DIST-zt);return[cx+xr*f*sxS,cy-yt*f*scale,zt,f]};
  const project=(x,y,z)=>{const p=projectF(x,y,z);return[T(p[0]),T(p[1]),p[2]]};
@@ -113,7 +113,7 @@ const esc=s=>s==="&"?"&amp;":s==="<"?"&lt;":s;
 function start(cfg){const scene=buildScene(cfg),hearts=[],tEl=document.getElementById("t"),mr=document.getElementById("m").getBoundingClientRect(),cw=mr.width/100,lh=mr.height,t0=performance.now();let last=t0;
  function frame(){const now=performance.now(),dt=(now-last)/1000;last=now;
   const cols=Math.max(20,Math.floor(innerWidth/cw)-1),rows=Math.max(12,Math.floor(innerHeight/lh)-1);
-  updateHearts(hearts,dt);const{chars,colors}=render(scene,(now-t0)/1000,cols,rows,hearts);
+  updateHearts(hearts,dt);tEl.style.left=Math.max(0,(innerWidth-cols*cw)/2)+'px';tEl.style.top=Math.max(0,(innerHeight-rows*lh)/2)+'px';const{chars,colors}=render(scene,(now-t0)/1000,cols,rows,hearts);
   let out="";for(let r=0;r<rows;r++){let cur=-1;for(let c=0;c<cols;c++){const ch=chars[r][c],co=colors[r][c];
    if(ch!==" "&&co!==cur){if(cur!==-1)out+="</span>";out+=`<span style="color:${xterm(co)}">`;cur=co}out+=esc(ch)}
    if(cur!==-1)out+="</span>";out+="\n"}

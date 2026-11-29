@@ -21,7 +21,7 @@ PAGE='''<!DOCTYPE html>
 <title>%(title)s</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%%;background:#0b0b0f;overflow:hidden}
 #t{position:absolute;inset:0;margin:0;padding:0;color:#fff;font:14px/16px "Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace;white-space:pre;overflow:hidden}
-#m{position:absolute;visibility:hidden;white-space:pre;font:14px/16px "Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}@media(max-width:700px){#t,#m{font-size:10px;line-height:12px}}</style></head>
+#m{position:absolute;visibility:hidden;white-space:pre;font:14px/16px "Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}#t,#m{-webkit-text-size-adjust:100%%;text-size-adjust:100%%}@media(max-width:700px){#t,#m{font-size:10px;line-height:12px}}</style></head>
 <body><pre id="t"></pre><span id="m">MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</span>
 <script src="engine.js"></script>
 <script>start(%(cfg)s);</script></body></html>
