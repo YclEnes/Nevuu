@@ -17,7 +17,7 @@ body{margin:0;font-family:Quicksand,system-ui,sans-serif;background:var(--page);
 #ov h3{margin:0 0 8px;font-weight:600}
 #ovf{display:block;width:100%;flex:1;border:0}
 
-#home{position:relative;height:100vh;min-height:560px;background:var(--mint);overflow:hidden;color:#fff}
+#home{position:relative;height:100vh;height:100dvh;min-height:420px;background:var(--mint);overflow:hidden;color:#fff}
 #home h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%) rotate(-3deg);margin:0;text-align:center;font-family:Shrikhand,Chonburi,Georgia,serif;font-weight:400;font-size:clamp(40px,8.4vw,150px);line-height:1.08;letter-spacing:-.005em;color:#ffc22e;-webkit-text-stroke:.03em #1b1b1b;paint-order:stroke fill;z-index:3;pointer-events:none;text-shadow:0.0125em 0.0125em 0 #f28c38,0.0250em 0.0250em 0 #f28c38,0.0375em 0.0375em 0 #f28c38,0.0500em 0.0500em 0 #f28c38,0.0625em 0.0625em 0 #8e5bb5,0.0750em 0.0750em 0 #8e5bb5,0.0875em 0.0875em 0 #8e5bb5,0.1000em 0.1000em 0 #8e5bb5,0.1125em 0.1125em 0 #8e5bb5,0.1250em 0.1250em 0 #2b2b2b,0.1375em 0.1375em 0 #2b2b2b,0.1500em 0.1500em 0 #2b2b2b}
 .rwrap{position:absolute;z-index:2;--rot:0deg;animation:fl 6s ease-in-out infinite}
 .rwrap::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:9%;background:radial-gradient(50% 50% at 50% 50%,rgba(20,40,120,.32),transparent);filter:blur(8px);z-index:-1}
@@ -26,4 +26,13 @@ body{margin:0;font-family:Quicksand,system-ui,sans-serif;background:var(--page);
 #go span{margin-left:12px}
 .rwrap svg{display:block;width:100%;height:auto}
 .w1{left:15%;top:2%;width:38vmin;--rot:-14deg}.w2{left:9%;top:41%;width:42vmin;--rot:8deg;animation-delay:-2s}.w3{left:64%;top:34%;width:34vmin;--rot:12deg;animation-delay:-4s}
-@media(max-width:700px){#go{left:auto;right:6%;top:68%}.w1{left:2%}.w2{left:0;top:40%}.w3{left:58%;top:30%}}
+/* Telefon / dik ekran: her şey genişliğe göre yeniden dizilir */
+@media(max-aspect-ratio:1/1){
+ #home{min-height:0}
+ #home h1{font-size:11.5vw;top:46%;transform:translateY(-50%) rotate(-3deg)}
+ .w1{left:3%;top:7%;width:46vw}
+ .w3{left:auto;right:3%;top:18%;width:40vw}
+ .w2{left:8%;top:60%;width:50vw}
+ #go{left:auto;right:7%;top:auto;bottom:6%;padding:16px 34px;font-size:18px}
+ #gal{padding:24px 4vw 40px}.grid{gap:12px}.card{padding:10px;font-size:13px}
+}
